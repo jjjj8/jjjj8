@@ -1,9 +1,8 @@
-Hi, I'm an independent iOS developer based in Chengdu, China. I design, build, and ship my own products end to end — algorithms, UI, motion, and release.
+Hi, I'm jjjj8, an independent iOS developer. I build my own products end to end — design, code, and release.
 
-## Circa （朝暮） — my current product
+## Circa （朝暮）
 
-**Circa is an iOS health app that tells you what your watch data actually means.**
-Your watch knows how you slept. Circa tells you what it means.
+Circa is the app I'm currently building. A watch can record how you slept; Circa works out what it means.
 
 <p>
   <img src="assets/1-home.png" width="32%" alt="Circa Today: recovery score and NightCheck">
@@ -11,31 +10,31 @@ Your watch knows how you slept. Circa tells you what it means.
   <img src="assets/5-dusk.png" width="32%" alt="Circa Dusk: wind-down and the cost of drinking">
 </p>
 
-- **Recovery score** — computed from a robust personal HRV baseline (log-HRV, median + MAD, confirmed drinking/ill nights excluded, overnight RMSSD first). No score without last night's sleep data; the score explains what it looked at, never a black-box formula.
-- **NightCheck V4** — on-device night-anomaly detection. It reads the shape of your night (heart rate and recovery HRV in post-onset windows) and attributes likely causes — alcohol, late night, illness, evening workout — with per-cause signatures learned from your own confirmations.
-- **Sleep score v2** — four dimensions (enough 50%, continuity 25%, regularity 25%, stage guard), validated against my own 40 nights of data and public datasets.
-- **100% on-device.** No account, no server, no health data ever leaves the phone.
+- **Recovery score** — compares last night's HRV and heart rate with your own baseline. Nights you confirm as drinking or illness are excluded from the baseline, so they don't distort it. No sleep data, no score. The score explains what it looked at, in plain words rather than a formula.
+- **NightCheck V4** — detects unusual nights on-device from the pattern of heart rate and recovery HRV after sleep onset, and attributes a likely cause: alcohol, a late night, illness, or an evening workout. Its per-cause signatures are learned from your own confirmations.
+- **Sleep score v2** — four dimensions: duration (50%), continuity (25%), regularity (25%), and a guard from sleep stages. It was tuned on 40 nights of my own data and checked against public datasets.
+- **On-device only** — no account, no server; health data never leaves the phone.
 
-Status: live on TestFlight (paid developer account); v1.0 is being finalized for App Store submission — App Review materials, including a Health Information Sources page with 28 verified references, were completed on Dec 5, 2026.
+Circa is on TestFlight, and version 1.0 is being finalized for App Store submission. The review materials are complete, including a Health Information Sources page with 28 references (added Dec 5, 2026).
 
-Stack: Swift, SwiftUI, HealthKit, on-device inference only.
+Swift, SwiftUI, HealthKit; all inference runs on-device.
 
-**▶ Watch the 58-second intro film — [DAWN · DUSK](assets/dawn-dusk.mp4)**
+**Intro film (58 seconds): [DAWN · DUSK](assets/dawn-dusk.mp4)**
 
-## Also in production: a self-built operations platform
+## Operations platform
 
-Designed, built, and maintained solo over ~3 months; in daily production use.
+I also designed and built a production operations platform, which I maintain on my own. It has been in daily use for months.
 
-- **Fact-ledger architecture** — an append-only ledger of atomic facts feeds live-computed metrics, with event-driven incremental recomputation of only the partitions that changed. No batch pipeline, no stale snapshots.
-- **A grounded AI assistant** — the assistant may only cite numbers from the ledger ("number binding"); every figure in an answer is verified against the ledger before it is shown, and every profit figure can be traced down to the individual source lines it was summed from. The model explains from the board's own published parts instead of reverse-engineering rules from raw data.
-- **AI governance, enforced in the database** — the AI maintainer may draft business definitions, but it structurally cannot approve them: approval is bound to the owner's identity and a fixed content hash, AI-actor calls to the approval service are rejected, and approved revisions are immutable — the database itself refuses UPDATE/DELETE on them, even via direct SQL. An automated consistency checker fingerprints the calculation code (sha256) and flags any drift between approved definitions, frozen configurations, and the formulas actually running; when a definition doesn't resolve, the assistant returns a gap instead of guessing.
-- **Definition governance** — metrics are defined once in a configuration centre (the control plane), separate from the display layer; changing a definition republishes exactly the affected partitions.
-- **Identity & relationship history** — vehicles, projects, and customers keep append-only, validity-dated identity mappings (historical plates, GPS/telematics IDs, repair-system IDs), so three years of records stay interpretable after every rename and reassignment — corrections are new records, never edits.
-- **Measured performance work** — a maintained read-performance runbook with benchmarked before/after numbers: the finance list went from 38 database operations to 2, fleet-list P95 from 782 ms to 440 ms, with regression tests that assert actual SQL query counts, not just response bodies.
-- **Engineering discipline** — 199+ pull requests merged; the test suite cut from hours to 278 seconds; a parallel duplicate profit calculation (5,774 lines) deleted after a line-by-line reconciliation of 107 partitions; self-built Linux deployment pipeline (release lock, health check, automatic rollback, 5 kept versions) and a Windows → Linux migration finished with 23 PRs merged on cutover day and zero open.
+- **Fact-ledger architecture** — an append-only ledger of atomic facts; metrics are computed live from it, and a change triggers recomputation of only the affected partitions. No batch pipeline, no stale snapshots.
+- **Grounded AI assistant** — the assistant can only cite numbers from the ledger. Every figure in an answer is verified against the ledger before it is shown, and each figure can be traced to the individual source lines it was summed from.
+- **AI governance, enforced by the database** — the AI maintainer can draft business definitions but cannot approve them: approval is bound to the owner's identity and the hash of the approved content, AI-actor calls to the approval service are rejected, and approved revisions are immutable — the database refuses UPDATE and DELETE on them, including via direct SQL. A consistency checker fingerprints the calculation code (sha256) and reports drift between approved definitions, frozen configurations, and the running formulas. When a definition does not resolve, the assistant reports a gap instead of guessing.
+- **Definition governance** — metric definitions live in a configuration centre, separate from the display layer; a definition change republishes exactly the affected partitions.
+- **Identity and relationship history** — vehicles, projects, and customers keep append-only identity mappings with validity periods (historical plates, telematics and repair-system IDs). Older records remain interpretable after renames and reassignments; corrections are new entries, not edits.
+- **Performance, measured** — a maintained runbook records before/after results: the finance list went from 38 database operations to 2; fleet-list P95 went from 782 ms to 440 ms. Regression tests assert actual SQL query counts, not only response content.
+- **Delivery record** — 199+ pull requests merged; the test suite reduced from hours to 278 seconds; a duplicate profit calculation (5,774 lines) removed after a line-by-line reconciliation of 107 partitions; a self-built Linux deployment pipeline (release lock, health check, automatic rollback); a Windows-to-Linux migration completed with 23 pull requests merged on the cutover day and none left open.
 
-Stack: React 19 + TypeScript, FastAPI, PostgreSQL 18.
+React 19 + TypeScript, FastAPI, PostgreSQL 18.
 
-## What I'm interested in
+## Interests
 
-Building AI-native products as a solo developer: personal health intelligence, grounded AI assistants, and agent tooling.
+Personal health intelligence, AI assistants grounded in verified data, and tooling for solo developers.
